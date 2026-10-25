@@ -49,7 +49,7 @@
       z-index: -101;
     }
 
-    /* --- INTRO SCREEN --- */
+    /* --- INTRO SCREEN SPLIT EFFECT --- */
     #intro-screen {
       position: fixed;
       top: 0; left: 0;
@@ -59,25 +59,59 @@
       align-items: center;
       justify-content: center;
       background: #000;
-      transition: transform 0.8s ease-in-out;
+      pointer-events: none;
+      transition: background 0.3s ease;
     }
-    #intro-screen.hidden { transform: translateY(-100%); }
 
-    .dive-btn {
-      padding: 15px 40px;
-      font-size: 1rem;
+    /* Split halves */
+    #intro-screen::before,
+    #intro-screen::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 50%;
+      background: #000;
+      z-index: 9998;
+      transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+    #intro-screen::before {
+      top: 0;
+      border-bottom: 1px solid rgba(188, 19, 254, 0.2);
+    }
+    #intro-screen::after {
+      bottom: 0;
+      border-top: 1px solid rgba(188, 19, 254, 0.2);
+    }
+
+    /* Split Trigger Classes */
+    #intro-screen.split::before {
+      transform: translateY(-100%);
+    }
+    #intro-screen.split::after {
+      transform: translateY(100%);
+    }
+    #intro-screen.split {
+      background: transparent;
+    }
+    #intro-screen.split #intro-text {
+      opacity: 0;
+      transform: scale(0.8);
+      transition: 0.3s ease;
+    }
+
+    #intro-text {
+      position: relative;
+      z-index: 9999;
+      font-size: 1.2rem;
       font-weight: 600;
-      border: 2px solid var(--neon-purple);
-      border-radius: 50px;
-      color: #fff;
-      background: rgba(0,0,0,0.5);
-      cursor: pointer;
-      box-shadow: var(--glow);
       text-transform: uppercase;
       letter-spacing: 2px;
-      transition: 0.3s;
+      color: #fff;
+      text-shadow: var(--glow);
+      text-align: center;
+      padding: 0 20px;
     }
-    .dive-btn:hover { background: var(--neon-purple); box-shadow: 0 0 50px var(--neon-purple); }
 
     /* --- MAIN CONTAINER --- */
     .container {
@@ -206,7 +240,7 @@
   </audio>
 
   <div id="intro-screen">
-    <button class="dive-btn" onclick="startPortfolio()">Open Dev Portfolio</button>
+    <div id="intro-text">OPENING DEV PORTFOLIO</div>
   </div>
 
   <div class="container" id="main-content">
@@ -218,15 +252,13 @@
       
       <div class="social-links">
         <a href="https://sr7mods.github.io/sr7mods-store/" class="btn-link" target="_blank"><i class="fas fa-globe"></i> Mod Store</a>
-        <a href="https://github.com/sr7mods" class="btn-link" terget="_blank"><i class="fab fa-github"></i> GitHub</a>
+        <a href="https://github.com/sr7mods" class="btn-link" target="_blank"><i class="fab fa-github"></i> GitHub</a>
         <a href="https://m.facebook.com/sifatrayhan2007" class="btn-link" target="_blank"><i class="fab fa-facebook"></i> Facebook</a>
         <a href="https://t.me/sr7mods" class="btn-link" target="_blank"><i class="fab fa-telegram"></i> Telegram</a>
         
-        <a href="https://wa.me/+8801318930997" class="btn-link" terget="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
-        <a href="mailto: mrsrff12@gmail.com" class="btn-link" terget="_blank"><i class="fab fa-envelope-open"></i> Email</a>
+        <a href="https://wa.me/+8801318930997" class="btn-link" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+        <a href="mailto: mrsrff12@gmail.com" class="btn-link" target="_blank"><i class="fab fa-envelope-open"></i> Email</a>
       </div>
-    </div>
-      </p>
     </div>
 
     <div class="glass-card">
@@ -262,21 +294,20 @@
           <span class="ticker-item">🎞️ <strong>Edits:</strong> High Quality Phonk Edits</span>
           <span class="ticker-item">🎭 <strong>Scripts:</strong> Termux Useful Auto-Scripts, ex: D-Dos</span>
           <span class="ticker-item">♟️ <strong>Modules:</strong> Useful , Feature Enriched Modules for many Apps</span>
-<span class="ticker-item">🔒 <strong>Secure Access:</strong> Advanced HWID Login System</span>
-<span class="ticker-item">🖥️ <strong>New Web Panel:</strong> Glassmorphism Control Panel Live</span>
-<span class="ticker-item">🛡️ <strong>SR7 Protector:</strong> Enhanced Security & Authentication</span>
-<span class="ticker-item">✨ <strong>UI Update:</strong> Modern Floating Dialogs Added</span>
+          <span class="ticker-item">🔒 <strong>Secure Access:</strong> Advanced HWID Login System</span>
+          <span class="ticker-item">🖥️ <strong>New Web Panel:</strong> Glassmorphism Control Panel Live</span>
+          <span class="ticker-item">🛡️ <strong>SR7 Protector:</strong> Enhanced Security & Authentication</span>
+          <span class="ticker-item">✨ <strong>UI Update:</strong> Modern Floating Dialogs Added</span>
 
-<span class="ticker-item">💎 <strong>Premium Features:</strong> Paid Dialog System Integrated</span>
-<span class="ticker-item">✴️ <strong>More Mods:</strong> A Huge Collection of Useful Modded Apps</span>
+          <span class="ticker-item">💎 <strong>Premium Features:</strong> Paid Dialog System Integrated</span>
+          <span class="ticker-item">✴️ <strong>More Mods:</strong> A Huge Collection of Useful Modded Apps</span>
           <span class="ticker-item">🎞️ <strong>Edits:</strong> High Quality Phonk Edits</span>
           <span class="ticker-item">🎭 <strong>Scripts:</strong> Termux Useful Auto-Scripts, ex: D-Dos</span>
           <span class="ticker-item">♟️ <strong>Modules:</strong> Useful , Feature Enriched Modules for many Apps</span>
-<span class="ticker-item">🔒 <strong>Secure Access:</strong> Advanced HWID Login System</span>
-<span class="ticker-item">🖥️ <strong>New Web Panel:</strong> Glassmorphism Control Panel Live</span>
-<span class="ticker-item">🛡️ <strong>SR7 Protector:</strong> Enhanced Security & Authentication</span>
-<span class="ticker-item">✨ <strong>UI Update:</strong> Modern Floating Dialogs Added</span>
-
+          <span class="ticker-item">🔒 <strong>Secure Access:</strong> Advanced HWID Login System</span>
+          <span class="ticker-item">🖥️ <strong>New Web Panel:</strong> Glassmorphism Control Panel Live</span>
+          <span class="ticker-item">🛡️ <strong>SR7 Protector:</strong> Enhanced Security & Authentication</span>
+          <span class="ticker-item">✨ <strong>UI Update:</strong> Modern Floating Dialogs Added</span>
         </div>
       </div>
     </div>
@@ -287,15 +318,25 @@
   </div>
 
   <script>
-    function startPortfolio() {
+    window.addEventListener('DOMContentLoaded', () => {
+      const introText = document.getElementById('intro-text');
+
       const music = document.getElementById('hackerAudio');
       music.volume = 0.5;
       music.play().catch(e => console.log("Audio autoplay blocked"));
 
-      document.getElementById('intro-screen').classList.add('hidden');
-      document.getElementById('main-content').classList.add('active');
-      document.body.style.overflow = "auto";
-    }
+      // Timer sequence starts automatically on load
+      setTimeout(() => { introText.innerText = "3"; }, 1000);
+      setTimeout(() => { introText.innerText = "2"; }, 2000);
+      setTimeout(() => { introText.innerText = "1"; }, 3000);
+
+      // Split and open portfolio after 4 seconds total
+      setTimeout(() => {
+        document.getElementById('intro-screen').classList.add('split');
+        document.getElementById('main-content').classList.add('active');
+        document.body.style.overflow = "auto";
+      }, 4000);
+    });
   </script>
 </body>
 </html>
