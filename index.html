@@ -3,21 +3,58 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>SR7MODS | Professional Portfolio</title>
+  <title>SR7 Mods | Professional Portfolio & Developer Profile</title>
+  
+  <meta name="description" content="Official portfolio of SR7 Mods (Sifat Rayhan) - Android Developer, Reverse Engineer, and UI Designer from Bangladesh.">
+  <meta property="og:title" content="SR7 Mods | Professional Portfolio">
+  <meta property="og:description" content="Explore Android apps, mods, tools, and developer profile of SR7 Mods.">
+  <meta property="og:url" content="https://sr7mods.github.io/about-dev/">
+  <meta property="og:type" content="profile">
+  <meta property="og:image" content="https://sr7mods.github.io/about-dev/sr7mods.jpg">
+
+    <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "SR7 Mods",
+    "alternateName": "Sifat Rayhan",
+    "url": "https://sr7mods.github.io/about-dev/",
+    "image": "https://sr7mods.github.io/about-dev/sr7mods.jpg",
+    "jobTitle": "Android Developer & Reverse Engineer",
+    "knowsAbout": [
+      "Android Development",
+      "Web Development",
+      "Reverse Engineering",
+      "UI/UX Design",
+      "Smali",
+      "Java",
+      "Kotlin",
+      "Graphics Design"
+    ],
+    "sameAs": [
+      "https://github.com/sr7mods",
+      "https://m.facebook.com/sifatrayhan2007",
+      "https://t.me/sr7mods",
+      "https://www.instagram.com/sifatrayhan2007"
+    ]
+  }
+  </script>
+
+
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   
   <style>
-    /* --- VARIABLES --- */
+    
     :root {
       --neon-purple: #bc13fe;
-      --glass-bg: rgba(15, 0, 30, 0.6); /* Slightly transparent to see video */
+      --glass-bg: rgba(15, 0, 30, 0.6);
       --glass-border: rgba(188, 19, 254, 0.4);
       --glow: 0 0 18px rgba(188, 19, 254, 0.6);
       --cyan-accent: #00e5ff;
     }
 
-    /* --- RESET --- */
+    
     * { margin: 0; padding: 0; box-sizing: border-box; }
     
     html, body { 
@@ -25,23 +62,21 @@
       width: 100%;
       font-family: 'Poppins', sans-serif; 
       color: #fff; 
-      /* CRITICAL FIX: Background must be transparent for video to show */
       background: transparent; 
       overflow-x: hidden;
       scroll-behavior: smooth;
     }
 
-    /* --- FIXED BACKGROUND VIDEO --- */
+    
     video#bg-video {
       position: fixed;
       top: 0; left: 0;
       width: 100%; height: 100%;
-      object-fit: cover; /* Ensures full screen coverage */
-      z-index: -100; /* Puts video behind everything */
-      filter: brightness(0.5); /* Dims video so text is readable */
+      object-fit: cover;
+      z-index: -100;
+      filter: brightness(0.5);
     }
 
-    /* Fallback background color (behind video) */
     .bg-fallback {
       position: fixed;
       top: 0; left: 0; width: 100%; height: 100%;
@@ -49,7 +84,7 @@
       z-index: -101;
     }
 
-    /* --- INTRO SCREEN SPLIT EFFECT --- */
+        /* --- split screen style, akhon sei lagteche --- */
     #intro-screen {
       position: fixed;
       top: 0; left: 0;
@@ -63,7 +98,6 @@
       transition: background 0.3s ease;
     }
 
-    /* Split halves */
     #intro-screen::before,
     #intro-screen::after {
       content: '';
@@ -84,7 +118,6 @@
       border-top: 1px solid rgba(188, 19, 254, 0.2);
     }
 
-    /* Split Trigger Classes */
     #intro-screen.split::before {
       transform: translateY(-100%);
     }
@@ -114,7 +147,7 @@
       padding: 0 20px;
     }
 
-    /* --- MAIN CONTAINER --- */
+    /* --- main jinus --- */
     .container {
       position: relative;
       z-index: 1;
@@ -127,7 +160,7 @@
     }
     .container.active { opacity: 1; transform: translateY(0); }
 
-    /* --- GLASS CARDS --- */
+    /* --- glassy vibe --- */
     .glass-card {
       background: var(--glass-bg);
       backdrop-filter: blur(20px);
@@ -137,10 +170,10 @@
       padding: 30px;
       margin-bottom: 25px;
       box-shadow: 0 15px 40px rgba(0,0,0,0.5);
-      overflow: hidden; /* Keeps content inside rounded corners */
+      overflow: hidden;
     }
 
-    /* --- PROFILE SECTION --- */
+    /* --- my profile --- */
     .profile-header { text-align: center; }
     .dp-logo {
       width: 130px; height: 130px;
@@ -155,7 +188,7 @@
     h1 { font-size: 2.8rem; text-shadow: var(--glow); margin-bottom: 8px; }
     .accent { color: var(--neon-purple); }
 
-    /* --- SOCIAL LINKS --- */
+    /* --- hedar links --- */
     .social-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 25px; }
     .btn-link {
       padding: 10px 24px;
@@ -169,7 +202,7 @@
     }
     .btn-link:hover { background: var(--neon-purple); transform: translateY(-3px); box-shadow: var(--glow); }
 
-    /* --- SECTIONS --- */
+    
     .section-title { 
       color: var(--neon-purple); 
       margin-bottom: 20px; 
@@ -188,7 +221,7 @@
       text-align: center;
     }
 
-    /* --- UPCOMING PROJECTS TICKER (Last Section) --- */
+    /* --- samne j bal gula chirbo --- */
     .ticker-wrapper {
       width: 100%;
       background: rgba(0, 0, 0, 0.3);
@@ -203,7 +236,7 @@
     .ticker-move {
       display: inline-block;
       white-space: nowrap;
-      animation: ticker 25s linear infinite;
+      animation: ticker 40s linear infinite;
     }
 
     .ticker-item {
@@ -219,7 +252,6 @@
       100% { transform: translate3d(-50%, 0, 0); }
     }
 
-    /* --- MOBILE OPTIMIZATION --- */
     @media (max-width: 600px) {
       h1 { font-size: 2.2rem; }
       .dp-logo { width: 110px; height: 110px; }
@@ -256,9 +288,8 @@
         <a href="https://github.com/sr7mods" class="btn-link" target="_blank"><i class="fab fa-github"></i> GitHub</a>
         <a href="https://m.facebook.com/sifatrayhan2007" class="btn-link" target="_blank"><i class="fab fa-facebook"></i> Facebook</a>
         <a href="https://t.me/sr7mods" class="btn-link" target="_blank"><i class="fab fa-telegram"></i> Telegram</a>
-        
         <a href="https://wa.me/+8801318930997" class="btn-link" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
-        <a href="mailto: mrsrff12@gmail.com" class="btn-link" target="_blank"><i class="fab fa-envelope-open"></i> Email</a>
+        <a href="mailto:mrsrff12@gmail.com" class="btn-link" target="_blank"><i class="fab fa-envelope-open"></i> Email</a>
       </div>
     </div>
 
@@ -281,7 +312,7 @@
     <div class="glass-card">
       <h2 class="section-title"><i class="fas fa-user-astronaut"></i> About Me</h2>
       <p style="line-height: 1.8; opacity: 0.9;">
-        I am a 19-year-old developer passionate about Android architecture. My work ranges from creating automation tools for Telegram to building custom scripts for game engines like Godot and Unity, modding Android Apps, creating and developing Android App, making XPOSED/LSPOSED modules (specially for non-root), Web Developing and PHP Making and Video and Photo editing on free time.
+        I am a 19-year-old independent Android developer and reverse engineer passionate about advanced Android architecture and custom ecosystems. My core expertise focuses on native Android application development, Smali/DEX optimization, and creating custom XPOSED/LSPOSED modules—specifically tailored for non-rooted environments. Along with that, I actively build robust Telegram automation tools, web apps, and PHP scripts. When I'm not coding, I love diving into creative photo and video editing during my free time.
       </p>
     </div>
 
@@ -293,22 +324,21 @@
           <span class="ticker-item">💎 <strong>Premium Features:</strong> Paid Dialog System Integrated</span>
           <span class="ticker-item">✴️ <strong>More Mods:</strong> A Huge Collection of Useful Modded Apps</span>
           <span class="ticker-item">🎞️ <strong>Edits:</strong> High Quality Phonk Edits</span>
-          <span class="ticker-item">🎭 <strong>Scripts:</strong> Termux Useful Auto-Scripts, ex: D-Dos</span>
+          <span class="ticker-item">🎭 <strong>Scripts:</strong> Termux Useful Auto-Scripts, ex: D-Dos, TG Automation</span>
           <span class="ticker-item">♟️ <strong>Modules:</strong> Useful , Feature Enriched Modules for many Apps</span>
           <span class="ticker-item">🔒 <strong>Secure Access:</strong> Advanced HWID Login System</span>
-          <span class="ticker-item">🖥️ <strong>New Web Panel:</strong> Glassmorphism Control Panel Live</span>
+          <span class="ticker-item">🎶 <strong>Ongaku7:</strong> A Feature rich Online-Offline Audio player</span>
           <span class="ticker-item">🛡️ <strong>SR7 Protector:</strong> Enhanced Security & Authentication</span>
-          <span class="ticker-item">✨ <strong>UI Update:</strong> Modern Floating Dialogs Added</span>
-
-          <span class="ticker-item">💎 <strong>Premium Features:</strong> Paid Dialog System Integrated</span>
-          <span class="ticker-item">✴️ <strong>More Mods:</strong> A Huge Collection of Useful Modded Apps</span>
-          <span class="ticker-item">🎞️ <strong>Edits:</strong> High Quality Phonk Edits</span>
-          <span class="ticker-item">🎭 <strong>Scripts:</strong> Termux Useful Auto-Scripts, ex: D-Dos</span>
-          <span class="ticker-item">♟️ <strong>Modules:</strong> Useful , Feature Enriched Modules for many Apps</span>
-          <span class="ticker-item">🔒 <strong>Secure Access:</strong> Advanced HWID Login System</span>
-          <span class="ticker-item">🖥️ <strong>New Web Panel:</strong> Glassmorphism Control Panel Live</span>
-          <span class="ticker-item">🛡️ <strong>SR7 Protector:</strong> Enhanced Security & Authentication</span>
-          <span class="ticker-item">✨ <strong>UI Update:</strong> Modern Floating Dialogs Added</span>
+          <span class="ticker-item">✨ <strong>UI Updates:</strong> Modern Floating Dialogs, Cyberpunk Video Dialog</span>
+          <span class="ticker-item">💪🏻 <strong>SleeperBuild:</strong> A Modern App Daily Tracker and Exercise App with so Many Interesting Features</span>
+          <span class="ticker-item">🖱️ <strong>xCursor:</strong> An Android App which can change Mouse Cursor Style of both Mechanical Mouse or In-app Floating TouchPad</span>
+          <span class="ticker-item">📚 <strong>Needed Books:</strong> A Glassmorphic UI App with a Huge Collection of Necessary Books</span>
+          <span class="ticker-item">⚒️ <strong>Exif Pro:</strong> A Modern and Powerful Exif Editor App with Image, Audio and File Exif Modification Support</span>
+          <span class="ticker-item">😝 <strong>PrankStar:</strong> A Funny Prank App which can Auto Hide Itself After Playing A Funny Audio on One Click On The App</span>
+          <span class="ticker-item">⚙️ <strong>ForceNet:</strong> An Ultra Lightweight Network Modifying App</span>
+          <span class="ticker-item">🤝🏻 <strong>Jarvis:</strong> A Powerful Personal Native AI Assistant App</span>
+          <span class="ticker-item">💌 <strong>True Love:</strong> A Messenger App for Lovers, Full Encrypted, Only One Chat</span>
+          <span class="ticker-item">👻 <strong>BhootBook:</strong> A Social Media for Bhoots(Introverts), People Can Use This With A Anonymous Profile</span>
         </div>
       </div>
     </div>
@@ -327,18 +357,15 @@
 
       const introText = document.getElementById('intro-text');
 
-      // Countdown sequence during timer
       setTimeout(() => { introText.innerText = "3"; }, 1000);
       setTimeout(() => { introText.innerText = "2"; }, 2000);
       setTimeout(() => { introText.innerText = "1"; }, 3000);
 
-      // Split, open portfolio, and PLAY AUDIO AFTER TIMER finishes
       setTimeout(() => {
         document.getElementById('intro-screen').classList.add('split');
         document.getElementById('main-content').classList.add('active');
         document.body.style.overflow = "auto";
 
-        // Audio trigger after portfolio opens
         const music = document.getElementById('hackerAudio');
         music.volume = 0.5;
         music.play().catch(e => console.log("Audio playback error"));
